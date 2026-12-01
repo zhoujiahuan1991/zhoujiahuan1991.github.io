@@ -464,19 +464,19 @@
       const allPapers = make('a', 'year-filter', 'All papers');
       allPapers.href = 'publications.html';
       years.append(allPapers);
-      [['2026', '2026'], ['2025', '2025'], ['2024', '2024'], ['2023', '2023'], ['earlier', '≤ 2022']].forEach(([value, label]) => {
-        const link = make('a', `year-filter${value === '2026' ? ' active' : ''}`, label);
+      [['2027', '2027'], ['2026', '2026'], ['2025', '2025'], ['2024', '2024'], ['2023', '2023'], ['earlier', '≤ 2022']].forEach(([value, label]) => {
+        const link = make('a', 'year-filter', label);
         link.href = `publications.html?year=${encodeURIComponent(value)}`;
         years.append(link);
       });
       const count = make('p', 'paper-count');
       const cards = make('div', 'paper-cards');
-      const homePapers = papers.filter(paper => paper.year === '2026');
+      const homePapers = papers.filter(paper => paper.year === '2027' || paper.year === '2026');
       const renderHome = () => {
         const query = normalize(search.value).toLocaleLowerCase();
         const shown = homePapers.filter(paper => !query || paper.raw.toLocaleLowerCase().includes(query));
         cards.replaceChildren(...shown.map(paperCard));
-        count.textContent = `${shown.length} papers shown · 2026`;
+        count.textContent = `${shown.length} papers shown · 2027–2026`;
       };
       search.addEventListener('input', renderHome);
       renderHome();
@@ -500,7 +500,7 @@
     const years = make('div', 'year-filters');
     years.setAttribute('role', 'group');
     years.setAttribute('aria-label', 'Publication year');
-    const labels = [['all', 'All papers'], ['2026', '2026'], ['2025', '2025'], ['2024', '2024'], ['2023', '2023'], ['earlier', '≤ 2022']];
+    const labels = [['all', 'All papers'], ['2027', '2027'], ['2026', '2026'], ['2025', '2025'], ['2024', '2024'], ['2023', '2023'], ['earlier', '≤ 2022']];
     let activeYear = 'all';
     labels.forEach(([value, label]) => {
       const button = make('button', `year-filter${value === activeYear ? ' active' : ''}`, label);
