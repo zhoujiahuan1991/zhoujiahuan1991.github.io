@@ -582,7 +582,6 @@
     if (!section || !table) return;
     const groups = make('div', 'service-groups');
     let entries = null;
-    let currentRole = '';
     const artwork = {
       MVA: 'mva.jpg', ICCV: 'iccv.svg', ICLR: 'iclr-provided.png', ICML: 'icml.svg',
       AAAI: 'aaai-provided.png', NeurIPS: 'neurips-provided.png', PRCV: 'prcv-provided.png',
@@ -593,7 +592,6 @@
       if (heading) {
         const title = normalize(heading.textContent).replace(/:$/, '');
         if (/Conference Reviewer|Journal Reviewer/i.test(title)) { entries = null; return; }
-        currentRole = title;
         const group = make('section', 'service-group');
         group.append(make('h4', '', title));
         entries = make('div', 'service-entries');
@@ -606,7 +604,6 @@
       if (!cells.length) return;
       const entry = make('div', 'service-entry');
       const description = make('div', 'service-description');
-      description.append(make('strong', 'service-role', currentRole));
       [...cells[0].childNodes].forEach(node => description.append(node.cloneNode(true)));
       const acronym = normalize(description.textContent).match(/\((MVA|ICCV|AAAI|ICLR|ICML|NeurIPS|CVPR|ECCV|ICPR|ICME|PRCV|BMVC|BMCV)\)/i)?.[1] || '';
       const mark = make('div', 'service-mark');
