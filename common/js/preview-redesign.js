@@ -9,7 +9,7 @@
   };
   const normalize = value => (value || '').replace(/\s+/g, ' ').trim();
   const researchDirections = [
-    ['Multi-Modal AI', [
+    ['Multi-modal AI', [
       ['Three-Dimensional Understanding & Reconstruction', /\b3d\b|three-dimensional|point.cloud|reconstruction|multi-view stereo|gaussian splatting/i],
       ['Vision-Language-Action Models', /vision-language-action|\bvla\b|rotvla/i],
       ['Vision-Language Learning', /vision-language(?!-action)|visual.language|multimodal|multi-modal|image.text|text.image|\bmllms?\b|llava|cross.modal/i],
@@ -384,7 +384,7 @@
     venueRow.append(make('span', 'paper-venue', paper.venue));
     const journalMatch = paper.venue.match(/^(.*?)[’'](\d{2})(?:,.*)?$/);
     const journal = journalMatch && journalFactors[journalMatch[1]];
-    if (journal) {
+    if (journal && paper.venue !== "计算机科学'24") {
       const impact = journal.values[paper.year];
       const badge = make('a', `paper-jif${impact ? '' : ' paper-jif--unverified'}`, impact ? `IF ${Number(impact[1]).toFixed(1)}` : 'IF 未核实');
       badge.href = journal.source;

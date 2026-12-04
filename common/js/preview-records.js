@@ -25,7 +25,7 @@
     ['基于子分布协同强化的换装终身行人重识别方法及系统', '实审', 'ZL2025001895', '202610556945.4', '2026-04-24'],
     ['一种基于取证线索解耦与自适应聚合的图像篡改定位方法及装置', '初审合格', 'ZL2025001921', '202610879964.0', '2026-06-17'],
     ['一种基于选择性提示的视觉Mamba模型微调的方法', '授权', 'CN 119723231 B', '202411591530.8', '2024-11-08', '2026-05-26'],
-    ['一种基于点级提示的一体化点云去噪与分析方法', '受理', 'ZL2025001338', '2025114589522', '2025-10-13'],
+    ['一种基于点级提示的一体化点云去噪与分析方法', '受理', 'ZL2025001338', '202511458952.2', '2025-10-13'],
     ['图文检索模型训练方法、装置、电子设备及存储介质', '受理', 'ZL2024000319', '202410132716.0', '2024-01-30']
   ];
   const inventorsByApplication = {
@@ -38,7 +38,7 @@
     '202610556945.4': '周嘉欢；徐昆仑；马梁育',
     '202610879964.0': '周嘉欢；徐昆仑；姚勇',
     '202411591530.8': '周嘉欢；姚艺峰；刘子宸；彭宇新',
-    '2025114589522': '周嘉欢；艾子翔；彭宇新',
+    '202511458952.2': '周嘉欢；艾子翔；彭宇新',
     '202410132716.0': '周嘉欢；朱曼瑜；王珣'
   };
   const list = document.querySelector('#records-list');
@@ -74,7 +74,9 @@
       });
       head.append(header);
       const body = make('tbody', '', '');
-      sorted.filter(patent => isGranted(patent) === granted).forEach(([title, status, certificate, application, date, grantDate], index) => {
+      sorted.filter(patent => isGranted(patent) === granted)
+        .sort((a, b) => granted ? b[5].localeCompare(a[5]) : 0)
+        .forEach(([title, status, certificate, application, date, grantDate], index) => {
         const row = make('tr', '', '');
         const values = granted
           ? [index + 1, title, certificate, formatGrantedApplication(application), inventorsByApplication[application] || '—', grantDate || '—']

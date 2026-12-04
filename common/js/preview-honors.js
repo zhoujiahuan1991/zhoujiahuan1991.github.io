@@ -9,14 +9,14 @@
   const duringPKU = {
     xklEN: () => true,
     ljjEN: award => /Hongcai Scholarship of Peking University/i.test(award),
-    azxEN: award => /Jinde Scholarship of Peking University|Peking University Merit Student/i.test(award),
+    azxEN: award => /Jinde Scholarship of Peking University|Merit Student, Peking University/i.test(award),
     zyqEN: award => /Peking University Freshman Scholarship/i.test(award),
     lzcEN: award => /Peking University/i.test(award)
   };
   const alias = text => {
     if (/China National Scholarship/i.test(text)) return 'China National Scholarship · 国家奖学金';
-    if (/Academic Innovation Award of Peking University/i.test(text)) return 'Academic Innovation Award of Peking University · 北京大学学术创新奖';
-    if (/Peking University Merit Student|Merit Student of Peking University/i.test(text)) return 'Peking University Merit Student · 北京大学三好学生';
+    if (/Academic Innovation Award(?: of|,) Peking University/i.test(text)) return 'Academic Innovation Award, Peking University · 北京大学学术创新奖';
+    if (/Peking University Merit Student|Merit Student(?: of|,) Peking University/i.test(text)) return 'Merit Student, Peking University · 北京大学三好学生';
     if (/Hongcai Scholarship of Peking University/i.test(text)) return 'Hongcai Scholarship of Peking University · 北京大学闳材奖学金';
     if (/Excellent Student of Wangxuan Institute/i.test(text)) return 'Excellent Student of Wangxuan Institute of Computer Technology · 王选计算机研究所优秀学生';
     if (/Academic Star Nomination Award/i.test(text)) return 'Academic Star Nomination Award · 北京大学智能学院学术智星提名奖';
