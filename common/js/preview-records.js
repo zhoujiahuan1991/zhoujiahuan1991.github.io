@@ -80,7 +80,7 @@
         const row = make('tr', '', '');
         const values = granted
           ? [index + 1, title, certificate, formatGrantedApplication(application), inventorsByApplication[application] || '—', grantDate || '—']
-          : [index + 1, title, application, inventorsByApplication[application] || '—', date];
+          : [index + 1, title, formatGrantedApplication(application), inventorsByApplication[application] || '—', date];
         const certificates = {
           '202411591530.8': 'common/files/patents/2024115915308-certificate.png'
         };
