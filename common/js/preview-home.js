@@ -583,7 +583,7 @@
     const groups = make('div', 'service-groups');
     let entries = null;
     const artwork = {
-      MVA: 'mva.jpg', TPAMI: 'tpami-cover.jpg', TIP: 'tip-cover.jpg',
+      MVA: 'mva.jpg', TPAMI: 'tpami-cover.jpg', TIP: 'tip-cover.png',
       'National Materials': 'national-materials-cover.jpg',
       ICCV: 'iccv.svg', ICLR: 'iclr-provided.png', ICML: 'icml.svg',
       AAAI: 'aaai-provided.png', NeurIPS: 'neurips-provided.png', PRCV: 'prcv-provided.png',
