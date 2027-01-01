@@ -583,7 +583,9 @@
     const groups = make('div', 'service-groups');
     let entries = null;
     const artwork = {
-      MVA: 'mva.jpg', ICCV: 'iccv.svg', ICLR: 'iclr-provided.png', ICML: 'icml.svg',
+      MVA: 'mva.jpg', TPAMI: 'tpami-cover.jpg', TIP: 'tip-cover.jpg',
+      'National Materials': 'national-materials-cover.jpg',
+      ICCV: 'iccv.svg', ICLR: 'iclr-provided.png', ICML: 'icml.svg',
       AAAI: 'aaai-provided.png', NeurIPS: 'neurips-provided.png', PRCV: 'prcv-provided.png',
       CVPR: 'cvpr.svg', ECCV: 'eccv.svg', ICPR: 'icpr-2024.png', ICME: 'icme-2023.png', BMVC: 'bmvc.png'
     };
@@ -605,13 +607,15 @@
       const entry = make('div', 'service-entry');
       const description = make('div', 'service-description');
       [...cells[0].childNodes].forEach(node => description.append(node.cloneNode(true)));
-      const acronym = normalize(description.textContent).match(/\((MVA|ICCV|AAAI|ICLR|ICML|NeurIPS|CVPR|ECCV|ICPR|ICME|PRCV|BMVC|BMCV)\)/i)?.[1] || '';
+      const label = normalize(description.textContent);
+      const acronym = label.match(/\((MVA|TPAMI|TIP|ICCV|AAAI|ICLR|ICML|NeurIPS|CVPR|ECCV|ICPR|ICME|PRCV|BMVC|BMCV)\)/i)?.[1] || (label === 'National Materials' ? 'National Materials' : '');
       const mark = make('div', 'service-mark');
       const art = artwork[acronym.toUpperCase() === 'BMCV' ? 'BMVC' : acronym];
       if (art) {
-        const image = make('img', art === 'mva.jpg' ? 'service-cover' : 'service-logo');
+        const isJournal = ['MVA', 'TPAMI', 'TIP', 'National Materials'].includes(acronym);
+        const image = make('img', isJournal ? 'service-cover' : 'service-logo');
         image.src = `common/img/service-logos/${art}`;
-        image.alt = `${acronym} ${art === 'mva.jpg' ? 'journal cover' : 'conference logo'}`;
+        image.alt = `${acronym} ${isJournal ? 'journal cover' : 'conference logo'}`;
         image.loading = 'lazy';
         mark.append(image);
       } else {
